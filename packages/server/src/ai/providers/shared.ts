@@ -75,7 +75,21 @@ export function requireProviderCredential(
     );
   }
 
-  return credential;
+  return credential.trim();
+}
+
+function normalizeProviderErrorBody(responseBody: string): string | undefined {
+  const normalizedBody = responseBody.trim().replace(/\s+/g, ' ');
+
+  if (normalizedBody.length === 0) {
+    return undefined;
+  }
+
+  if (normalizedBody.length <= maxProviderErrorBodyLength) {
+    return normalizedBody;
+  }
+
+  return `${normalizedBody.slice(0, maxProviderErrorBodyLength)}...`;
 }
 
 export function resolveMaxOutputTokens<TInput>(
@@ -167,22 +181,6 @@ export async function requestProviderJson(
     );
   }
 
-  if (!response.ok) {
-    const responseBody = (await response.text().catch(() => '')).slice(
-      0,
-      maxProviderErrorBodyLength,
-    );
-
-    throw new AiProviderTransportError(
-      providerId,
-      'http_failure',
-      `AI provider "${providerId}" returned HTTP ${response.status}`,
-      undefined,
-      response.status,
-      responseBody.length === 0 ? undefined : responseBody,
-    );
-  }
-
   let responseText: string;
 
   try {
@@ -193,6 +191,17 @@ export async function requestProviderJson(
       'invalid_response',
       `AI provider "${providerId}" returned an unreadable response`,
       error,
+    );
+  }
+
+  if (!response.ok) {
+    throw new AiProviderTransportError(
+      providerId,
+      'http_failure',
+      `AI provider "${providerId}" returned HTTP ${response.status}`,
+      undefined,
+      response.status,
+      normalizeProviderErrorBody(responseText),
     );
   }
 
