@@ -43,7 +43,7 @@ importers:
     dependencies:
       '@openfeature/flagsmith-client-provider':
         specifier: ^0.2.0
-        version: 0.2.0(@openfeature/web-sdk@1.10.0(@openfeature/core@1.12.0))(flagsmith@9.3.5)
+        version: 0.2.0(@openfeature/web-sdk@1.10.0(@openfeature/core@1.12.0))(flagsmith@10.0.0)
       '@openfeature/react-sdk':
         specifier: ^1.4.1
         version: 1.4.1(@openfeature/web-sdk@1.10.0(@openfeature/core@1.12.0))(react@19.2.8)
@@ -54,8 +54,8 @@ importers:
         specifier: workspace:*
         version: link:../core
       flagsmith:
-        specifier: ^9.3.1
-        version: 9.3.5
+        specifier: ^10.0.0
+        version: 10.0.0
       react:
         specifier: ^19.1.1
         version: 19.2.8
@@ -1179,8 +1179,8 @@ packages:
     resolution: {integrity: sha512-78/PXT1wlLLDgTzDs7sjq9hzz0vXD+zn+7wypEe4fXQxCmdmqfGsEPQxmiCSQI3ajFV91bVSsvNtrJRiW6nGng==}
     engines: {node: '>=10'}
 
-  flagsmith@9.3.5:
-    resolution: {integrity: sha512-CV0cciJTUNTnQvbEIDfzRFPUIp0p1fnKSSsbbeCGAmAx5zwWvZ0T2bhle3n/v6oGenClWy57La09iie7SNovFg==}
+  flagsmith@10.0.0:
+    resolution: {integrity: sha512-JEO4V6nO6ic4ahi5uZRVBYKFil9IuRkLWemKZuFv3QVUCxluQfgymwiuPSs4/LqwFqQ+89SuubaawHxUxUPTzg==}
     deprecated: This package has moved to @flagsmith/flagsmith. Please update your dependencies.
 
   flat-cache@6.1.23:
@@ -2052,10 +2052,10 @@ snapshots:
 
   '@openfeature/core@1.12.0': {}
 
-  '@openfeature/flagsmith-client-provider@0.2.0(@openfeature/web-sdk@1.10.0(@openfeature/core@1.12.0))(flagsmith@9.3.5)':
+  '@openfeature/flagsmith-client-provider@0.2.0(@openfeature/web-sdk@1.10.0(@openfeature/core@1.12.0))(flagsmith@10.0.0)':
     dependencies:
       '@openfeature/web-sdk': 1.10.0(@openfeature/core@1.12.0)
-      flagsmith: 9.3.5
+      flagsmith: 10.0.0
 
   '@openfeature/react-sdk@1.4.1(@openfeature/web-sdk@1.10.0(@openfeature/core@1.12.0))(react@19.2.8)':
     dependencies:
@@ -2721,7 +2721,7 @@ snapshots:
       locate-path: 6.0.0
       path-exists: 4.0.0
 
-  flagsmith@9.3.5: {}
+  flagsmith@10.0.0: {}
 
   flat-cache@6.1.23:
     dependencies:
