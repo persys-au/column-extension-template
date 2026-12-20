@@ -37,6 +37,16 @@ describe('provider adapter helpers', () => {
     );
   });
 
+  it('trims provider credentials before returning them', () => {
+    expect(
+      requireProviderCredential(
+        { model: 'test-model', credentials: { apiKey: ' secret ' } },
+        'test-provider',
+        'apiKey',
+      ),
+    ).toBe('secret');
+  });
+
   it('returns parsed provider JSON and maps transport failures', async () => {
     const fetcher = async () => new Response('{"ok":true}', { status: 200 });
 
@@ -53,6 +63,16 @@ describe('provider adapter helpers', () => {
       providerId: 'test-provider',
       status: 429,
       responseBody: '{"error":"rate limited"}',
+    });
+  });
+
+  it('normalizes and bounds provider error response bodies', async () => {
+    const failingFetcher = async () => new Response(`  ${'x'.repeat(4_100)}  `, { status: 500 });
+
+    await expect(
+      requestProviderJson(failingFetcher, 'test-provider', 'https://api.example.test', {}),
+    ).rejects.toMatchObject({
+      responseBody: `${'x'.repeat(4_096)}...`,
     });
   });
 });

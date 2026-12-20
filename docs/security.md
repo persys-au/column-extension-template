@@ -25,6 +25,8 @@ generated product must review these rules against its actual permissions, data f
   `VITE_` variables or extension code.
 - Resolve the selected provider during server composition so missing credentials and unsupported
   provider IDs fail before handling user analysis requests.
+- Bound provider error response bodies before exposing them through typed transport errors; provider
+  diagnostics must remain normalized and free of prompts, page content, and credentials.
 - Do not log page content, credentials, or complete provider prompts by default.
 
 ## Repository
